@@ -20,10 +20,13 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import dev.hyo.martie.models.AppColors
 import dev.hyo.martie.screens.uis.FeatureCard
+import dev.hyo.martie.util.VRUtilities.Companion.isQuest
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavController) {
+    val testText =
+        if (isQuest()) "Test in-app purchases and subscription features with Meta Horizon Billing integration." else "Test in-app purchases and subscription features with Google Play Billing integration."
     Scaffold { paddingValues ->
         Column(
             modifier = Modifier
@@ -75,7 +78,7 @@ fun HomeScreen(navController: NavController) {
                     }
                     
                     Text(
-                        "Test in-app purchases and subscription features with Google Play Billing integration.",
+                        testText,
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textSecondary
                     )
